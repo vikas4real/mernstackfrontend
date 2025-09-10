@@ -1,5 +1,5 @@
 import { API } from "../../backend";
-
+import { toast } from "react-toastify";
 //Signup Helper
 
 export const signup = (user) => {
@@ -58,12 +58,28 @@ export const isAuthenticated = () => {
 
 //Signout Helper
 
+// export const signout = (next) => {
+//    if (typeof window !== "undefined") {
+//       localStorage.removeItem("jwt");
+//       next();
+//       return fetch(`${API}/signout`, { method: "GET" })
+//          .then((response) =>
+//             console.log("Signed Out Successfully"))
+//             toast
+//               .success("Signed Out Successfully")
+//               .catch((err) => console.log(err));
+//    }
+// };
 export const signout = (next) => {
-   if (typeof window !== "undefined") {
-      localStorage.removeItem("jwt");
-      next();
-      return fetch(`${API}/signout`, { method: "GET" })
-         .then((response) => console.log("Signed Out Successfully"))
-         .catch((err) => console.log(err));
-   }
+  if (typeof window !== "undefined") {
+    localStorage.removeItem("jwt");
+    next();
+
+    return fetch(`${API}/signout`, { method: "GET" })
+      .then((response) => {
+        console.log("Signed Out Successfully");
+        toast.success("Signed Out Successfully");
+      })
+      .catch((err) => console.log(err));
+  }
 };

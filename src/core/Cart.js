@@ -50,7 +50,7 @@ const Cart = () => {
 
    return (
       <div>
-         <Base />
+         {/* <Base /> */}
          <div className="row mt-5">
             {products.length > 0 ? (
                <>

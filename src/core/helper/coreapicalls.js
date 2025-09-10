@@ -24,13 +24,13 @@ export const getProductsMac = () => {
 export const getProductsIphone = () => {
    return fetch(`${API}/iphone`, {
       method: "GET",
-   })
-      .then((response) => {
-         return response.json();
-      })
-      .catch((err) => {
-         console.log(err);
-      });
+})
+     .then((response) => {
+       return response.json();
+     })
+     .catch((err) => {
+       console.log(err);
+     });
 };
 export const getProductsIpad = () => {
    return fetch(`${API}/ipad`, {

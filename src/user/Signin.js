@@ -4,6 +4,7 @@ import Base from "../core/Base";
 import "../core/css/form-style.css";
 import { signin, authenticate, isAuthenticated } from "../auth/helper";
 import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 
 const Signin = () => {
    const [values, setValues] = useState({
@@ -26,11 +27,13 @@ const Signin = () => {
                setValues({ ...values, error: data.error, loading: false });
             } else {
                authenticate(data, () => {
+                  toast.success("Sucessfully Login")
                   setValues({ ...values, didRedirect: true });
                });
             }
          })
          .catch((error) => {
+            toast.error("Something went Wrong ! Try again")
             console.log("SignIn Failed", error);
          });
    };

@@ -63,20 +63,21 @@ const Card = ({
    };
 
    return (
-      <div
-         className="card"
-         style={{
-            margin: "5px",
-            padding: "10px",
-            maxWidth: "300px",
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-            borderRadius: "8px",
-            backgroundColor: "#fff",
-         }}
-      >
-         {getARedirect(redirect)}
-         <img
-            src={imageURL}
+     <div
+       className="card"
+       style={{
+         margin: "5px",
+         padding: "10px",
+         maxWidth: "300px",
+         boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+         borderRadius: "8px",
+         backgroundColor: "#fff",
+       }}
+     >
+       {getARedirect(redirect)}
+       <img
+            // src={imageURL}
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/1024px-No_image_available.svg.png"
             alt="Product"
             style={{
                width: "100%",
@@ -85,30 +86,28 @@ const Card = ({
                borderRadius: "8px", // Optional: Adds rounded corners for the image
             }}
          />
-         <div className="card-body" style={{ textAlign: "center" }}>
-            <h5
-               className="card-title"
-               style={{ fontWeight: "bold", margin: "10px 0" }}
-            >
-               {cardTitle}
-            </h5>
-            <p
-               className="price"
-               style={{ fontSize: "18px", color: "grey", margin: "10px 0" }}
-            >
-               ₹ {cardPrice}
-            </p>
-            <p
-               style={{ fontSize: "14px", color: "#555", marginBottom: "10px" }}
-            >
-               {cardDescription}
-            </p>
-            <div>
-               {showAddToCart(addtoCart)}
-               {showRemoveFromCart(removeFromCart)}
-            </div>
+       <div className="card-body" style={{ textAlign: "center" }}>
+         <h5
+           className="card-title"
+           style={{ fontWeight: "bold", margin: "10px 0" }}
+         >
+           {cardTitle}
+         </h5>
+         <p
+           className="price"
+           style={{ fontSize: "18px", color: "grey", margin: "10px 0" }}
+         >
+           ₹ {cardPrice}
+         </p>
+         <p style={{ fontSize: "14px", color: "#555", marginBottom: "10px" }}>
+           {cardDescription}
+         </p>
+         <div>
+           {showAddToCart(addtoCart)}
+           {showRemoveFromCart(removeFromCart)}
          </div>
-      </div>
+       </div>
+     </div>
    );
 };
 
